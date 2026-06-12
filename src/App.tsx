@@ -52,7 +52,6 @@ export default function App() {
   const [selected, setSelected] = useState<Star | null>(null)
   const [idleShowing, setIdleShowing] = useState(false)
   const [toastData, setToastData] = useState<{show:boolean;count:number}>({show:false,count:0})
-  const [constellationJustUnlocked, setConstellationJustUnlocked] = useState(false)
   const [showEnding, setShowEnding] = useState(false)
   const [isTouch, setIsTouch] = useState(false)
   const prevOpenFound = useRef(0)
@@ -101,8 +100,6 @@ export default function App() {
 
       if ((newFound >= 5 && prev < 5) || (newFound >= 8 && prev < 8)) {
         playConstellationPulse()
-        setConstellationJustUnlocked(true)
-        setTimeout(() => setConstellationJustUnlocked(false), 2800)
         setTimeout(() => {
           setToastData({show:true,count:newFound})
           setTimeout(() => setToastData(t => ({...t,show:false})), 4000)
